@@ -79,4 +79,20 @@ router.put('/courses/:id', asyncHandler(async (req,res) => {
     }
 }));
 
+
+// DELETE the corresponding route and return a 204 status code and no content
+router.delete('/courses/:id', asyncHandler(async (req, res) => {
+    const course = await Course.findByPk(req.params.id);
+
+    if (course) {
+        await course.destroy();
+        res.status(204).end();
+    } else {
+        res.status(404).json({
+            message: 'Course not found'
+        });
+    }
+}));
+
+
 module.exports = router;
