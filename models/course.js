@@ -23,15 +23,31 @@ module.exports = (sequelize, DataTypes) => {
       references: {
         model: 'Users',
         key: 'id'
-      }
+      },
     },
     title: {
       type: DataTypes.STRING,
       allowNull: false,
+      validate: {
+        notNull: {
+          msg: 'A course title is required',
+        },
+        notEmpty: {
+          msg: 'Please provide a course title',
+        },
+      },
     }, 
     description: {
       type: DataTypes.TEXT,
       allowNull: false,
+      validate: {
+        notNull: {
+          msg: 'A course description is required',
+        }, 
+        notEmpty: {
+          msg: 'Please enter a course description',
+        },
+      },
     },
     estimatedTime: {
       type: DataTypes.STRING,
