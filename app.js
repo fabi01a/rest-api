@@ -5,6 +5,7 @@ const express = require('express');
 const morgan = require('morgan');
 const db = require('./models');
 const userRoutes = require('./routes/users');
+const courseRoutes = require('./routes/courses');
 
 // test database connection
 (async () => {
@@ -35,8 +36,9 @@ app.get('/', (req, res) => {
   });
 });
 
-// register Users routes
+// register API routes
 app.use('/api', userRoutes);
+app.use('/api', courseRoutes);
 
 // send 404 if no other route matched
 app.use((req, res) => {
