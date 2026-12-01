@@ -7,9 +7,13 @@ const router = express.Router();
 const User = require('../models').User;
 const asyncHandler = require('../utils/asyncHandler');
 const bcrypt = require('bcryptjs');
+const { authenticateUser } = require("../middleware/authenticateUser")
 
 // send a GET request to return all props/values for Auth user
-router.get('/users', asyncHandler(async (req, res) => {
+router.get(
+    '/users',
+    authenticateUser,
+    asyncHandler(async (req, res) => {
     let users = await User.findAll();
     res.status(200).json(users);
 }));
@@ -25,7 +29,7 @@ router.post('/users', asyncHandler(async (req, res) => {
         
         await User.create(req.body);
         res.status(201).location('/').end();
-        
+
     } catch (error) {
         console.log('ERROR: ', error.name);
 
