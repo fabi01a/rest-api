@@ -3,6 +3,17 @@
 // load modules
 const express = require('express');
 const morgan = require('morgan');
+const db = require('./models');
+
+// test database connection
+(async () => {
+  try {
+    await db.sequelize.authenticate();
+    console.log('Connection to the database successful!');
+  } catch (error) {
+    console.error('Error connecting to the database: ', error);
+  }
+})();
 
 // variable to enable global error logging
 const enableGlobalErrorLogging = process.env.ENABLE_GLOBAL_ERROR_LOGGING === 'true';
