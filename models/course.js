@@ -35,11 +35,11 @@ module.exports = (sequelize, DataTypes) => {
     },
     estimatedTime: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
     },
     materialsNeeded: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
     },
   }, {
     sequelize,
