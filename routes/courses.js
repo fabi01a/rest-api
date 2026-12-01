@@ -55,4 +55,28 @@ router.post('/courses', asyncHandler(async (req, res) => {
     }
 }));
 
+
+// PUT update corresponding course with a 204 status code and no content
+router.put('/courses/:id', asyncHandler(async (req,res) => {
+    try {
+        const course = await Course.findByPk(req.params.id);
+
+        if (course) {
+            await course.update(req.body);
+            res.status(204).end();
+        } else {
+            req.status(404).json({
+                message: 'Course not found'
+            });
+        }
+    } catch (error) {
+        if (error.name === 'SequelizeValidationError' || error.name === 'SequelizeUniqueConstraintError') {
+            const errors = error.errors.map(err => err.message);
+            res.status(400).json({ errors });
+        } else {
+            throw error;
+        }
+    }
+}));
+
 module.exports = router;
