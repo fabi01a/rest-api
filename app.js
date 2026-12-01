@@ -4,6 +4,7 @@
 const express = require('express');
 const morgan = require('morgan');
 const db = require('./models');
+const userRoutes = require('./routes/users');
 
 // test database connection
 (async () => {
@@ -30,6 +31,9 @@ app.get('/', (req, res) => {
     message: 'Welcome to the REST API project!',
   });
 });
+
+// register Users routes
+app.use('/api', userRoutes);
 
 // send 404 if no other route matched
 app.use((req, res) => {
