@@ -6,6 +6,7 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models').User;
 const asyncHandler = require('../utils/asyncHandler');
+const bcrypt = require('bcryptjs');
 
 // send a GET request to return all props/values for Auth user
 router.get('/users', asyncHandler(async (req, res) => {
@@ -16,8 +17,15 @@ router.get('/users', asyncHandler(async (req, res) => {
 // send a POST request to create a new user and return 201 status code
 router.post('/users', asyncHandler(async (req, res) => {
     try {
+        const { password } = req.body;
+        
+        if (typeof password === "string" && password.trim()) {
+            req.body.password = await bcrypt.hash(password, 10);
+        }
+        
         await User.create(req.body);
         res.status(201).location('/').end();
+        
     } catch (error) {
         console.log('ERROR: ', error.name);
 
