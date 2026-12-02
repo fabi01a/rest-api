@@ -55,28 +55,36 @@ The application implements user authentication, password hashing, data validatio
 
 3. Install the required dependencies:
 
-  `npm install`
+  ```bash
+  npm install
+  ```
 
 4. Initialize and seed the SQLite database:
 
-  `npm run seed`
+  ```bash
+  npm run seed
+  ```
 
 5. Start the application:
 
-  `npm start`
+  ```bash
+  npm start
+  ```
 
 6. Open your browser and navigate to:
 
-  `http://localhost:5000`
+  ```bash
+  http://localhost:5000
+  ```
 
 
 ## Database Relationships
 
 #### The application uses two Sequelize models:
 
-**User**: Stores account information, including first name, last name, email address, and hashed password.
+- **User**: Stores account information, including first name, last name, email address, and hashed password.
 
-**Course**: Stores course information, including title, description, estimated completion time, materials needed, and the associated user ID.
+- **Course**: Stores course information, including title, description, estimated completion time, materials needed, and the associated user ID.
 
 A user can have many courses, while each course belongs to one user.
 
@@ -90,7 +98,7 @@ A user can have many courses, while each course belongs to one user.
 
 ### Testing
 
-The API was tested using Postman to verify:
+**The API was tested using Postman to verify:**
 
 - Successful user creation and retrieval.
 
