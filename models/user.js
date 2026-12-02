@@ -4,20 +4,17 @@ const {
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
+    // Estabish a one-to-manu relationship between users and courses
     static associate(models) {
-      // defining model association
       User.hasMany(models.Course, {
         foreignKey: 'userId'
       });
     }
   }
+
+  // Define user attributes and validation rules
   User.init({
-    firstName:{
+    firstName: {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
